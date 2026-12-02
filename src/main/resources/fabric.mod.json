@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "bedrock-breaker",
+  "version": "${version}",
+  "name": "Bedrock Breaker",
+  "description": "Meteor addon. Breaks bedrock with a piston and a lever.",
+  "authors": [
+    "kot_ma0s1n"
+  ],
+  "contact": {
+    "sources": "https://github.com/kot_ma0s1n/bedrock-breaker"
+  },
+  "license": "GPL-3.0",
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "bedrockbreaker.BedrockBreakerAddon"
+    ]
+  },
+  "mixins": [
+    "bedrockbreaker.mixins.json"
+  ],
+  "custom": {
+    "meteor-client:color": "140,140,140",
+    "meteor-client:github": "kot_ma0s1n/bedrock-breaker"
+  },
+  "depends": {
+    "java": ">=25",
+    "minecraft": "~${mc_version}",
+    "meteor-client": "*"
+  }
+}

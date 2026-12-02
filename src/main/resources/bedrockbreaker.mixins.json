@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "bedrockbreaker.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ClientLevelAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
