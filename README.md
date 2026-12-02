@@ -1,25 +1,23 @@
 # Bedrock Breaker
 
-Аддон для Meteor Client. Ломает бедрок поршнем и рычагом.
+Meteor Client addon. Breaks bedrock with a piston and a lever.
 
-## Как пользоваться
+Works on every Minecraft version, old and new.
 
-На хотбаре должны лежать:
+## Install
 
-- обычный поршень
-- рычаг
-- кирка
+Put the jar in `mods`, next to Meteor Client.
 
-Включи модуль, смотри на бедрок и нажми клавишу **Break**.
+## Usage
 
-**Replace** подставляет выбранный блок на место бедрока. Этот блок тоже должен лежать на хотбаре.
+Keep these on your hotbar:
 
-## Версии
+- a normal piston
+- a lever
+- a pickaxe
 
-Мод делается под версии Meteor Client, не под одну сборку Minecraft. На странице релизов у каждой версии Minecraft свой jar.
+Enable the module, look at bedrock, and press **Break**.
 
-Сейчас можно скачать сборку для **26.1.2**. Когда выходит следующая версия Meteor, jar для неё появляется здесь же.
+**Replace** puts the block you pick where the bedrock was. That block has to be on your hotbar too.
 
-Клади jar в папку `mods` рядом с Meteor той же версии.
-
-Автор: kot_ma0s1n
+Author: kot_ma0s1n
