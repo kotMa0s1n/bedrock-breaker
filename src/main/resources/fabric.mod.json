@@ -8,7 +8,7 @@
     "kot_ma0s1n"
   ],
   "contact": {
-    "sources": "https://github.com/kot_ma0s1n/bedrock-breaker"
+    "sources": "https://github.com/kotMa0s1n/bedrock-breaker"
   },
   "license": "GPL-3.0",
   "environment": "client",
@@ -22,7 +22,7 @@
   ],
   "custom": {
     "meteor-client:color": "140,140,140",
-    "meteor-client:github": "kot_ma0s1n/bedrock-breaker"
+    "meteor-client:github": "kotMa0s1n/bedrock-breaker"
   },
   "depends": {
     "java": ">=25",
