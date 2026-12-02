@@ -3,11 +3,11 @@ package bedrockbreaker;
 import bedrockbreaker.mixin.ClientLevelAccessor;
 import com.mojang.datafixers.util.Pair;
 import meteordevelopment.meteorclient.events.world.TickEvent;
+import meteordevelopment.meteorclient.settings.BlockSetting;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.KeybindSetting;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
-import meteordevelopment.meteorclient.settings.StringSetting;
 import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.meteorclient.utils.misc.Keybind;
 import meteordevelopment.orbit.EventHandler;
@@ -20,7 +20,6 @@ import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
-import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -29,6 +28,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,7 +55,7 @@ public class BedrockBreaker extends Module {
 
     private final Setting<Keybind> breakBind = sgGeneral.add(new KeybindSetting.Builder()
         .name("break")
-        .description("Attempts to break bedrock block in your crosshair.")
+        .description("Look at bedrock and press. Hotbar needs a piston and a lever.")
         .defaultValue(Keybind.none())
         .action(this::process)
         .build()
@@ -83,10 +83,10 @@ public class BedrockBreaker extends Module {
         .build()
     );
 
-    private final Setting<String> replaceBlockId = sgGeneral.add(new StringSetting.Builder()
-        .name("replace-block-id")
-        .description("Replace block ID.")
-        .defaultValue(Blocks.NETHERRACK.builtInRegistryHolder().key().identifier().toString())
+    private final Setting<Block> replaceBlock = sgGeneral.add(new BlockSetting.Builder()
+        .name("replace-block")
+        .description("Block placed where bedrock was. Must be on the hotbar.")
+        .defaultValue(Blocks.NETHERRACK)
         .visible(replace::get)
         .build()
     );
@@ -105,7 +105,7 @@ public class BedrockBreaker extends Module {
     private int tickCount;
 
     public BedrockBreaker() {
-        super(BedrockBreakerAddon.CATEGORY, "bedrock-breaker", "Breaks bedrock with single button click.");
+        super(BedrockBreakerAddon.CATEGORY, "bedrock-breaker", "Breaks bedrock. Hotbar: piston, lever, pickaxe.");
     }
 
     @Override
@@ -373,9 +373,9 @@ public class BedrockBreaker extends Module {
     private void handleWaitBedrockBreak() {
         if (mc.level.getBlockState(bedrockPos).isAir() && !mc.level.getBlockState(pistonPos.relative(pistonDirection)).is(Blocks.MOVING_PISTON)) {
             if (replace.get()) {
-                Item item = BuiltInRegistries.ITEM.get(Identifier.parse(replaceBlockId.get())).map(holder -> holder.value()).orElse(null);
-                if (item == null) {
-                    reset(replaceBlockId.get() + " is not valid block ID");
+                Item item = replaceBlock.get().asItem();
+                if (item == Items.AIR) {
+                    reset(BuiltInRegistries.BLOCK.getKey(replaceBlock.get()) + " is not valid block ID");
                     return;
                 }
 

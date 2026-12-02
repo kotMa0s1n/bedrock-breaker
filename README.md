@@ -1,17 +1,25 @@
 # Bedrock Breaker
 
-Meteor Client addon for Minecraft 26.1.2. Breaks bedrock with a piston and a lever.
+Аддон для Meteor Client. Ломает бедрок поршнем и рычагом.
 
-Put this jar in `mods` next to Meteor Client 26.1.2.
+## Как пользоваться
 
-## Credits
+На хотбаре должны лежать:
 
-Replace `kot_ma0s1n` only if the GitHub account is different. Meteor shows `authors` from `src/main/resources/fabric.mod.json` in the main menu.
+- обычный поршень
+- рычаг
+- кирка
 
-- `authors` is the name Meteor shows in the main menu, in this addon's color.
-- `contact.sources` is the link to your repository.
-- `custom.meteor-client:github` is `kotMa0s1n/bedrock-breaker`.
+Включи модуль, смотри на бедрок и нажми клавишу **Break**.
 
-The breaker steps are a port of [CheatUtils](https://github.com/Zergatul/cheatutils) by Zergatul (MIT). Keep that credit in this file if you publish the mod.
+**Replace** подставляет выбранный блок на место бедрока. Этот блок тоже должен лежать на хотбаре.
 
-This addon links against Meteor Client, which is GPL-3.0, so this project is GPL-3.0 as well.
+## Версии
+
+Мод делается под версии Meteor Client, не под одну сборку Minecraft. На странице релизов у каждой версии Minecraft свой jar.
+
+Сейчас можно скачать сборку для **26.1.2**. Когда выходит следующая версия Meteor, jar для неё появляется здесь же.
+
+Клади jar в папку `mods` рядом с Meteor той же версии.
+
+Автор: kot_ma0s1n
