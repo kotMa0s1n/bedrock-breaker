@@ -1,8 +1,6 @@
 # Bedrock Breaker
 
-Meteor Client addon. Breaks bedrock with a piston and a lever.
-
-Works on every Minecraft version, old and new.
+Best and most compact method for breaking bedrock. Using 2 pistons and 2 levers. Works on every Minecraft version, old and new (all version meteor).
 
 ## Install
 
