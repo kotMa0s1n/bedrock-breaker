@@ -1,6 +1,6 @@
 # Bedrock Breaker
 
-Best and most compact method for breaking bedrock. Using 2 pistons and 2 levers. Works on every Minecraft version, old and new (all version meteor).
+Best, compact and universal method for breaking bedrock. Using 2 pistons and 2 levers. Works on every Minecraft version, old and new (all version meteor).
 
 ## Install
 
