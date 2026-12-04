@@ -17,5 +17,3 @@ Keep these on your hotbar:
 Enable the module, look at bedrock, and press **Break**.
 
 **Replace** puts the block you pick where the bedrock was. That block has to be on your hotbar too.
-
-Author: kot_ma0s1n
